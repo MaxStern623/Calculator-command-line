@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calculator"
+version = "0.1.0"
+description = "Simple command-line calculator"
+authors = [ { name = "Max" } ]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["pytest", "pytest-cov"]
+
+[project.scripts]
+calc = "calculator.cli:main"
