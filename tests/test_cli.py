@@ -147,3 +147,18 @@ def test_repl_handles_keyboard_in_numbers(monkeypatch, capsys):
     assert 'Interrupted. Returning to menu.' in captured.out
 
 
+def test_main_coverage_runs(monkeypatch):
+    # simulate running pytest via the --coverage flag; ensure return code is propagated
+    called = {}
+
+    def fake_run(cmd, **kwargs):
+        called['cmd'] = cmd
+        return type('R', (), {'returncode': 7})()
+
+    monkeypatch.setattr('subprocess.run', fake_run)
+    rc = cli.main(['--coverage'])
+    assert rc == 7
+    # ensure coverage flags are included in the invoked command
+    assert any('--cov-fail-under=100' in str(part) for part in called['cmd'])
+
+
